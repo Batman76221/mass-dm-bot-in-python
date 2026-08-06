@@ -4,7 +4,7 @@ import asyncio
 import os
 import time
 
-ALLOWED_USER_ID = 'id here'  # Replace with your user ID (int)
+ALLOWED_USER_ID = 'id here' 
 BOT_TOKEN = 'token here'
 MESSAGE_FILE = 'message.txt'
 
@@ -108,7 +108,7 @@ async def send_mass_dm(interaction: discord.Interaction, include_bots: bool = Fa
                 await asyncio.sleep(2)
 
             except discord.HTTPException as e:
-                print(f'❌ Failed to DM {member}: {e}')
+                print(f'Failed to DM {member}: {e}')
                 fail_count += 1
 
                 if e.status == 429:
@@ -136,7 +136,7 @@ async def send_mass_dm(interaction: discord.Interaction, include_bots: bool = Fa
             f'*Failures are usually due to users having DMs disabled.*'
         )
         await interaction.edit_original_response(content=final_message)
-        print(f'🎉 Mass DM completed: {success_count} success, {fail_count} failed')
+        print(f'Mass DM completed: {success_count} success, {fail_count} failed')
         set_cooldown(interaction.user.id, 30)
 
     except Exception as e:
